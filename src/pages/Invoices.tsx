@@ -182,11 +182,11 @@ const Invoices = () => {
                       <tbody>
                         <tr className="border-t">
                           <td className="p-3">{invoice.room.type} Room #{invoice.room.number}</td>
-                          <td className="p-3 text-right">${invoice.room.pricePerNight}/night</td>
+                          <td className="p-3 text-right">₹{invoice.room.pricePerNight}/night</td>
                           <td className="p-3 text-right">
                             {Math.ceil((new Date(invoice.checkOutDate).getTime() - new Date(invoice.checkInDate).getTime()) / (1000 * 60 * 60 * 24))}
                           </td>
-                          <td className="p-3 text-right font-medium">${invoice.roomCharges.toFixed(2)}</td>
+                          <td className="p-3 text-right font-medium">₹{invoice.roomCharges.toFixed(2)}</td>
                         </tr>
                       </tbody>
                     </table>
@@ -213,7 +213,7 @@ const Invoices = () => {
                               <td className="p-3">
                                 {order.items.map(i => `${i.menuItem.name} x${i.quantity}`).join(', ')}
                               </td>
-                              <td className="p-3 text-right font-medium">${order.totalAmount.toFixed(2)}</td>
+                              <td className="p-3 text-right font-medium">₹{order.totalAmount.toFixed(2)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -227,19 +227,19 @@ const Invoices = () => {
                   <div className="w-72 space-y-2">
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Room Charges</span>
-                      <span>${invoice.roomCharges.toFixed(2)}</span>
+                      <span>₹{invoice.roomCharges.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Food & Beverage</span>
-                      <span>${invoice.foodCharges.toFixed(2)}</span>
+                      <span>₹{invoice.foodCharges.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Tax (12%)</span>
-                      <span>${invoice.taxAmount.toFixed(2)}</span>
+                      <span>₹{invoice.taxAmount.toFixed(2)}</span>
                     </div>
                     <div className="flex justify-between pt-2 border-t text-lg font-bold">
                       <span>Total Due</span>
-                      <span className="text-secondary-foreground">${invoice.totalAmount.toFixed(2)}</span>
+                      <span className="text-secondary-foreground">₹{invoice.totalAmount.toFixed(2)}</span>
                     </div>
                   </div>
                 </div>

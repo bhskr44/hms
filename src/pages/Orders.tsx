@@ -116,12 +116,12 @@ const Orders = () => {
                       {order.items.map((item, idx) => (
                         <div key={idx} className="flex justify-between text-sm">
                           <span>{item.menuItem.name} x{item.quantity}</span>
-                          <span className="text-muted-foreground">${item.subtotal.toFixed(2)}</span>
+                          <span className="text-muted-foreground">₹{item.subtotal.toFixed(2)}</span>
                         </div>
                       ))}
                       <div className="flex justify-between font-semibold pt-2 border-t">
                         <span>Total</span>
-                        <span>${order.totalAmount.toFixed(2)}</span>
+                        <span>₹{order.totalAmount.toFixed(2)}</span>
                       </div>
                     </div>
 
@@ -186,7 +186,7 @@ const Orders = () => {
                         <span className="text-muted-foreground">•</span>
                         <p className="text-sm text-muted-foreground">{order.items.length} items</p>
                         <span className="text-muted-foreground">•</span>
-                        <p className="text-sm font-medium">${order.totalAmount.toFixed(2)}</p>
+                        <p className="text-sm font-medium">₹{order.totalAmount.toFixed(2)}</p>
                       </div>
                       <div className="flex items-center gap-4">
                         <Badge className={cn('border', statusConfig[order.status].color)}>

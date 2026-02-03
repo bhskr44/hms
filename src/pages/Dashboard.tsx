@@ -73,7 +73,7 @@ const Dashboard = () => {
           />
           <StatsCard
             title="Today's Revenue"
-            value={`$${stats.totalRevenue.toLocaleString()}`}
+            value={`₹${stats.totalRevenue.toLocaleString()}`}
             icon={DollarSign}
             trend={{ value: 8, isPositive: true }}
             variant="gold"
@@ -186,7 +186,7 @@ const Dashboard = () => {
                       </div>
                       <div>
                         <p className="font-medium text-foreground">Room {order.roomNumber}</p>
-                        <p className="text-sm text-muted-foreground">{order.items.length} items • ${order.totalAmount}</p>
+                        <p className="text-sm text-muted-foreground">{order.items.length} items • ₹{order.totalAmount}</p>
                       </div>
                     </div>
                     <Badge variant="outline" className="border-warning text-warning">

@@ -11,17 +11,37 @@ export const roomsApi = {
     await delay(300);
     return [...mockRooms];
   },
-  
+
   getById: async (id: string): Promise<Room | undefined> => {
     await delay(200);
     return mockRooms.find(room => room.id === id);
   },
-  
+
   getAvailable: async (): Promise<Room[]> => {
     await delay(300);
     return mockRooms.filter(room => room.status === 'Available');
   },
-  
+
+  create: async (room: Omit<Room, 'id'>): Promise<Room> => {
+    await delay(400);
+    const newRoom: Room = {
+      ...room,
+      id: `${Date.now()}`
+    };
+    mockRooms.push(newRoom);
+    return newRoom;
+  },
+
+  update: async (id: string, updates: Partial<Omit<Room, 'id'>>): Promise<Room> => {
+    await delay(400);
+    const room = mockRooms.find(r => r.id === id);
+    if (room) {
+      Object.assign(room, updates);
+      return room;
+    }
+    throw new Error('Room not found');
+  },
+
   updateStatus: async (id: string, status: Room['status']): Promise<Room> => {
     await delay(300);
     const room = mockRooms.find(r => r.id === id);
@@ -101,10 +121,20 @@ export const menuApi = {
     await delay(300);
     return [...mockMenuItems];
   },
-  
+
   getByCategory: async (category: MenuItem['category']): Promise<MenuItem[]> => {
     await delay(200);
     return mockMenuItems.filter(item => item.category === category);
+  },
+
+  create: async (item: Omit<MenuItem, 'id'>): Promise<MenuItem> => {
+    await delay(400);
+    const newItem: MenuItem = {
+      ...item,
+      id: `m${Date.now()}`
+    };
+    mockMenuItems.push(newItem);
+    return newItem;
   }
 };
 

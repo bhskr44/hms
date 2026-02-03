@@ -259,7 +259,7 @@ const Bookings = () => {
                     <SelectContent>
                       {rooms.map(room => (
                         <SelectItem key={room.id} value={room.id}>
-                          Room {room.number} - {room.type} (${room.pricePerNight}/night)
+                          Room {room.number} - {room.type} (₹{room.pricePerNight}/night)
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -332,7 +332,7 @@ const Bookings = () => {
                     </div>
                     <div className="text-center">
                       <p className="text-xs text-muted-foreground uppercase tracking-wide">Total</p>
-                      <p className="font-semibold text-lg">${booking.totalAmount}</p>
+                      <p className="font-semibold text-lg">₹{booking.totalAmount}</p>
                     </div>
                     <Badge className={cn('border', statusColors[booking.status])}>
                       {booking.status}
